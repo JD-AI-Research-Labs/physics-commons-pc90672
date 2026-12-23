@@ -1,0 +1,6 @@
+sorted absolute, mixed absolute and mixed squared costs: 1 8/5 4
+determinants of magnitude 2 and 4: 640 4800
+ambient dimension 2 independent bases checked: 2
+ambient dimension 3 independent bases checked: 10
+ambient dimension 4 independent bases checked: 92
+ambient dimension 5 independent bases checked: 2416
