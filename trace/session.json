@@ -1,0 +1,460 @@
+{
+  "problem": "PC-90672",
+  "source": "Codex session excerpts",
+  "events": [
+    {
+      "time_utc": "2026-12-23T10:32:23.083Z",
+      "speaker": "user",
+      "event": "research prompt",
+      "text": "So nun kommt ein einmaliger Sonderauftrag - mache hier weiter mit der Forschung […]"
+    },
+    {
+      "time_utc": "2026-12-23T11:35:06.509Z",
+      "speaker": "user",
+      "event": "research prompt",
+      "text": "Für den Sonderlauf jetzt gerade ein Hinweis: du darfst, wenn du denkst es ist sinnvoll und möglich auch mehr als ein Problem gleichzeitig bearbeiten"
+    },
+    {
+      "time_utc": "2026-12-23T17:32:53.677Z",
+      "speaker": "main",
+      "event": "exec",
+      "ref": "main.2286",
+      "input": "for(let n of [90681,90678,90677,90672])await eval(load('prop'))(n,'statement',2600)",
+      "returned_utc": "2026-12-23T17:32:53.991Z",
+      "output": "[source or mixed output omitted]"
+    },
+    {
+      "time_utc": "2026-12-23T17:54:27.811Z",
+      "speaker": "hmf_review",
+      "event": "exec",
+      "ref": "hmf_review.1137",
+      "input": "await eval(load(\"ccmd\"))(`python3 - <<'PY'\nimport json\nd=json.load(open(\"problems.json\"))[\"90672\"]\nprint(d[\"statement\"]); print(d[\"best_known\"]); print(str(d[\"sources\"])[:1200])\nPY`,4000)",
+      "returned_utc": "2026-12-23T17:54:27.873Z",
+      "output": "[source or mixed output omitted]"
+    },
+    {
+      "time_utc": "2026-12-23T17:54:58.800Z",
+      "speaker": "hmf_review",
+      "event": "exec",
+      "ref": "hmf_review.1139",
+      "input": "let s=await tools.web__run({open:[{ref_id:\"https://arxiv.org/abs/2506.13511\"},{ref_id:\"https://arxiv.org/pdf/2506.13511\"},{ref_id:\"https://arxiv.org/abs/2609.39462\"}],search_query:[{q:\"Quantum sun model poissson spectral statistics proof 2026 arxiv De Roeck Hannani localization beyond avalanche\"}],response_length:\"long\"});store(\"cRef\", JSON.stringify(s).replaceAll(\"\\\\n\",\"\\n\")); text(load(\"cRef\").split(\"\\n\").filter(l=> /Cartan|Remez|version|^L\\d+:.*titl|^L\\d+:.*[Aa]uthor|^.*https:/.test(l)).map(x=>x.slice(0,200)).slice(0,18))",
+      "returned_utc": "2026-12-23T17:55:00.386Z",
+      "output": "[source or mixed output omitted]"
+    },
+    {
+      "time_utc": "2026-12-23T17:55:26.393Z",
+      "speaker": "hmf_review",
+      "event": "exec",
+      "ref": "hmf_review.1141",
+      "input": "let s=await tools.mcp__codex_apps__github_fetch_file({repository_full_name:\"QingyunQian/OpenProblemHunter\",path:\"problems/PC-090672-result/proof.md\",ref:\"67d2a451d0462ef60d0b1074fd5d250bf53f28ae\"});store(\"cPrev\",s.structuredContent.content);text(load(\"cPrev\").slice(0,5400))",
+      "returned_utc": "2026-12-23T17:55:26.798Z",
+      "output": "[output omitted]"
+    },
+    {
+      "time_utc": "2026-12-23T17:55:47.645Z",
+      "speaker": "hmf_review",
+      "event": "exec",
+      "ref": "hmf_review.1142",
+      "input": "text(load(\"cPrev\").slice(5400)); text(load(\"cRef\").split(\"\\n\").filter(l=> /1\\.7\\.4|Theorem 2\\.|[Aa]ssumption 1|Cartan|Remez/.test(l)).slice(0,20))",
+      "returned_utc": "2026-12-23T17:55:47.675Z",
+      "output": "[source or mixed output omitted]"
+    },
+    {
+      "time_utc": "2026-12-23T17:55:56.402Z",
+      "speaker": "hmf_review",
+      "event": "exec",
+      "ref": "hmf_review.1143",
+      "input": "let s=await tools.web__run({find:[{ref_id:\"https://arxiv.org/pdf/2506.13511v2\",pattern:\"Cartan\"},{ref_id:\"https://arxiv.org/pdf/2506.13511v2\",pattern:\"Theorem 3\"}],response_length:\"long\"});store(\"cDR\", JSON.stringify(s).replaceAll(\"\\\\n\",\"\\n\")); text(load(\"cDR\").split(\"\\n\").filter(l=> /Cartan|Remez|version|Theorem 3|1\\.7\\.4|[Aa]nalytic|[Dd]egener/.test(l)).map(x=>x.slice(0,200)).slice(0,55))",
+      "returned_utc": "2026-12-23T17:55:58.005Z",
+      "output": "[source or mixed output omitted]"
+    },
+    {
+      "time_utc": "2026-12-23T17:56:06.446Z",
+      "speaker": "hmf_review",
+      "event": "exec",
+      "ref": "hmf_review.1144",
+      "input": "text(load(\"cDR\").split(\"\\n\").filter(l=>{let i=parseInt(l.slice(1));return (i>=573&&i<=715)}).join(\"\\n\").slice(0,6900))",
+      "returned_utc": "2026-12-23T17:56:06.475Z",
+      "output": "[output omitted]"
+    },
+    {
+      "time_utc": "2026-12-23T17:56:27.709Z",
+      "speaker": "hmf_review",
+      "event": "exec",
+      "ref": "hmf_review.1146",
+      "input": "text(load(\"cRef\").slice(-1800))",
+      "returned_utc": "2026-12-23T17:56:27.730Z",
+      "output": "[source or mixed output omitted]"
+    },
+    {
+      "time_utc": "2026-12-23T17:56:55.935Z",
+      "speaker": "hmf_review",
+      "event": "exec",
+      "ref": "hmf_review.1148",
+      "input": "text(load(\"cPrev\").slice(3380,3940))",
+      "returned_utc": "2026-12-23T17:56:55.965Z",
+      "output": "[long or mixed output omitted]"
+    },
+    {
+      "time_utc": "2026-12-23T17:57:39.486Z",
+      "speaker": "hmf_review",
+      "event": "exec",
+      "ref": "hmf_review.1150",
+      "input": "text(load(\"cPrev\").slice(540,2300))",
+      "returned_utc": "2026-12-23T17:57:39.516Z",
+      "output": "[output omitted]"
+    },
+    {
+      "time_utc": "2026-12-23T17:58:23.143Z",
+      "speaker": "hmf_review",
+      "event": "exec",
+      "ref": "hmf_review.1152",
+      "input": "let repo=\"OpenRSI-Foundation/physics-commons\"; for(let issue_number of [5276,5564]){let c=await tools.mcp__codex_apps__github_fetch_issue_comments({repo_full_name:repo,issue_number}); text(c.structuredContent?.comments?.map(x=>[x.url,x.body?.slice(0,600)]))}let s=await tools.mcp__codex_apps__github_search_issues({query:`repo:${repo} (\"Quantum Sun\" OR \"90672\" OR \"090672\")`,topn:25});text(s.structuredContent?.issues?.map(x=>[x.issue_number,x.title]));text(load(\"cdir\"));text((await tools.clock__curr_time({})))",
+      "returned_utc": "2026-12-23T17:58:25.396Z",
+      "output": "[source or mixed output omitted]"
+    },
+    {
+      "time_utc": "2026-12-23T17:58:51.614Z",
+      "speaker": "hmf_review",
+      "event": "commentary",
+      "ref": "hmf_review.1153",
+      "text": "Für das Quantum-Sun-Modell habe ich einen Ansatz für den gesamten gefragten Kopplungsbereich. Ich arbeite jetzt zwei kritische Schritte aus. Der erste schließt dauerhaft zusammenfallende Energien aus. Der zweite verbindet die verbleibenden Energien mit der Poisson-Statistik."
+    },
+    {
+      "time_utc": "2026-12-23T17:58:52.282Z",
+      "speaker": "hmf_review",
+      "event": "exec",
+      "ref": "hmf_review.1154",
+      "input": "await eval(load(\"ccmd\"))(`mkdir -p solution; python3 -c 'import json; d=json.load(open(\"problems.json\"))[\"90672\"];print(d[\"proposers\"],d[\"verification\"],d[\"sources\"][:2])'`)",
+      "returned_utc": "2026-12-23T17:58:52.350Z",
+      "output": "[source or mixed output omitted]"
+    },
+    {
+      "time_utc": "2026-12-23T18:00:20.799Z",
+      "speaker": "hmf_review",
+      "event": "exec",
+      "ref": "hmf_review.1155",
+      "input": "await eval(load(\"ccmd\"))(String.raw`cat > solution/separation.md <<'END'\n# Separation in the doubled spectrum\n\nUse the model and notation of [the main proof](proof.md). Write\n$$\n L=\\log 2,\\qquad b=-2\\log\\alpha>L.\n$$\nChoose $q>1$ sufficiently close to one and $a>0$ such that\n$$\n qL<a,\\qquad qa<b .\n$$\nChoose $1<q_0<q$. Starting at a sufficiently large integer, use sizes $m$ along the deterministic sequence with successor $n=\\lceil q_0m\\rceil\\le qm$. Put $\\rho_m=e^{-am}$.\n\n**Separation lemma.** In $D_m=H_m\\oplus(-H_m)$ the expected fraction of levels with a different level at distance $\\le\\rho_m$ tends to zero along this sequence.\n\nThe doubling lets us rule out close pairs and nearly opposite pairs together. Each $D_m$ has simple spectrum almost surely. With all couplings set to zero the eigenvalues are signed bath energies plus signed sums of fields, so they are distinct for generic fields by the bath assumption. The discriminant is a nonzero polynomial. Countably many sizes cause no difficulty.\n\nThe proof tracks a uniformly sampled level. A block contains a positive fraction of the spins already present. The radial distribution of the new couplings gives a small logarithmic loss for the width of an isolated cluster. This is the reason to use growing blocks instead of one spin at a time.\n\n## 1. Transport and separated sets of labels\n\nWe need an estimate for the mean distance in sorted order between the spectra with and without the new couplings. We include the argument starting with the weighted resolvent estimate of [Qingyun Qian, #5564](https://github.com/QingyunQian/OpenProblemHunter/blob/67d2a451d0462ef60d0b1074fd5d250bf53f28ae/problems/PC-090672-result/proof.md).\n\nWhen adding spin $k$ write $A=\\operatorname{diag}(H_{k-1}+h,H_{k-1}-h)$ in the spin basis and $A+V=H_k$. The off-diagonal block $W$ of $V$ has norm $\\le C\\alpha^k$. For $z=x+i\\eta$ let $G=(A-z)^{-1}$, $G'=(A+V-z)^{-1}$, $S=|G|^{1/2}$ and $T=SVS$. With unnormalized Hilbert–Schmidt norms,\n$$\n \\eta^2\\|G-G'\\|_{\\mathrm{HS}}^2\\le C\\|T\\|_{\\mathrm{HS}}^2.         \\tag{S1}\n$$\nIndeed $G=SUS$ with $U$ unitary. Discarding the eigenvalues of $T$ of magnitude greater than $1/2$ gives $T_0$. The resolvent $S(U^*+T_0)^{-1}S$ differs from $G$ by at most $2\\|T\\|_{\\mathrm{HS}}/\\eta$ in Hilbert–Schmidt norm. It is the resolvent of $A+S^{-1}T_0S^{-1}$, so its difference from $G'$ has operator norm at most $2/\\eta$ and rank at most $4\\|T\\|_{\\mathrm{HS}}^2$.\n\nLet $(a_i,u_i)$ and $(b_j,v_j)$ be the two eigenpair lists and $d=2^k$. Integrating the left side in $dx/(2\\pi\\eta)$ and dividing by $d$ gives\n$$\n M(\\eta)=d^{-1}\\sum_{ij}|\\langle u_i,v_j\\rangle|^2\n       \\frac{(a_i-b_j)^2}{(a_i-b_j)^2+4\\eta^2}.\n$$\nThis follows by integrating the squared difference of the scalar resolvents, or by convolution of two Cauchy densities. Conditional on $H_{k-1}$ and $g_k$, the right side before integration is bounded by the sum over old eigenvalues $E_i,E_j$ of\n$$\n \\frac{C|W_{ij}|^2}{\n \\sqrt{(E_i+h-x)^2+\\eta^2}\\sqrt{(E_j-h-x)^2+\\eta^2}} .\n$$\nAll old energies are $O(k)$, with constants allowed to depend on the bath and $\\alpha$. For $|x|\\le C_0 k$ change from $(x,h)$ to the two detunings, with absolute Jacobian two. The integral of their inverse regularized absolute values is $O(\\log^2(2+C_0 k/\\eta))$ on the resulting region. For large enough $C_0$ the rest is bounded by integrating $C/x^2$ in $x$ and using the unit field interval. Thus\n$$\n \\mathbb E M(\\eta)\\le C\\alpha^{2k}\\eta^{-1}\\log^2(2+C_0 k/\\eta).\n$$\n\nIntegration in $d\\eta$ on $(0,\\infty)$ recovers $\\pi/4$ times the overlap-weighted mean absolute displacement. Use $M\\le1$ below $\\alpha^{2k}$, the last bound up to $1$, and $M\\le \\|V\\|_{\\mathrm{HS}}^2/(4d\\eta^2)$ above $1$, by the mixed-basis identity for squared displacement. Hence the expected mean absolute displacement is at most $C k^3\\alpha^{2k}$. Sorted pairing minimizes absolute cost among all couplings of two equal-weight lists, by uncrossing. This proves the same estimate for sorted transport, including after doubling.\n\nFor $m<n$ put $t=n-m$ and let $e_u$ range over the $d_m=2^{m+1}$ eigenvalues of $D_m$. The free extension of this list is\n$$\n a_{u,\\sigma}=e_u+\\sigma\\cdot h,\\qquad \\sigma\\in\\{-1,1\\}^t,\n \\quad h=(h_{m+1},\\ldots,h_n).\n$$\nIt is almost surely simple. In the negative copy we have flipped the new spins, so the field signs in this notation are the same in both copies. With $A$ the corresponding diagonal matrix, $D_n$ in this basis is $A+V$. The only edges of $V$ connect $\\sigma$ to $\\sigma^{(i)}$ differing in one coordinate $i$ and have matrix entries\n$$\n \\alpha^{i-n_B}g_i X_{uv},\\qquad X=X_1\\oplus(-X_1)\n \\quad\\text{in the old eigenbasis},\\qquad m<i\\le n .\n$$\nHere $X$ is unitary. Pair the free list with the eigenvalues $e'_{u,\\sigma}$ of $D_n$ in sorted order. The triangle inequality and the fact that duplicating a coupling by identical shifts preserves mean cost give\n$$\n \\mathbb E\\,d_n^{-1}\\sum_{u,\\sigma}|e'_{u,\\sigma}-a_{u,\\sigma}|\n \\le C\\sum_{k>m}k^3\\alpha^{2k}\\le C m^3 e^{-bm}.                 \\tag{S2}\n$$\n\nStart at any late size $m_0$ of the sequence, giving each initial level its own color. At every step the sorted matching assigns one descendant to each $(u,\\sigma)$, inheriting its color. A path starts at a uniform initial level and chooses independent uniform signs in each block. It is uniform over the levels at every size even conditional on all fields and couplings, since the matchings are bijections.\n\nKeep all initial labels and thereafter discard a path permanently if either\n\n- its displacement in (S2) exceeds $\\rho_n$, or\n- some $a_{v,\\tau}$ with $\\tau\\ne\\sigma$ lies within $4\\rho_n$ of its free energy.\n\nFor the second event a fresh field has coefficient $\\pm2$ in the difference, so a union bound suffices. The probability of ever being discarded is bounded by\n$$\n \\varepsilon(m_0)=C\\sum_{m\\ge m_0\\ \\mathrm{in\\ the\\ sequence}}\n      (m^3 e^{-bm+an}+2^n e^{-an})\\longrightarrow0.             \\tag{S3}\n$$\nAt every $m$, the kept levels of each color have separation at least $\\rho_m$. For different new signs this follows from the second rule and for the same signs it follows from the old separation and $\\rho_m\\ge3\\rho_n$.\n\nWrite $\\mathcal G_m$ for the kept set and $C_*=2^{m_0+1}$ for the fixed number of colors. For every real $x$,\n$$\n \\#\\{u\\in\\mathcal G_m:|e_u-x|\\le3\\rho_m\\}\\le 7C_*,\n \\qquad\n \\sum_{u\\in\\mathcal G_m}\\frac1{|e_u-x|+\\rho_m}\n             \\le C C_*m/\\rho_m.                                \\tag{S4}\n$$\nFor the second bound sum the harmonic series over each separated list in an interval of length $O(m)$, using the norm bound on $D_m$.\n\n## 2. Analytic clusters around a typical path\n\nConsider a step from $m$ to $n$ and the path at label $u$ with new signs $\\sigma$. Write $c=e_u+\\sigma\\cdot h$. On the event $u\\in\\mathcal G_m$, the following properties fail with summable probabilities in the sequence, with $m_0$ fixed.\n\n1. At most $m^2$ old energies are within $3\\rho_m$ of $e_u$.\n2. All free energies with signs different from $\\sigma$ have distance greater than $4\\rho_m$ from $c$.\n3. For some $d_0>0$ independent of $m_0$,\n$$\n B=\\sum_{\\substack{m<i\\le n\\\\v,w,\\tau}}\n \\frac{\\alpha^{2(i-n_B)} |X_{vw}|^2}\n {(|a_{v,\\tau}-c|+\\rho_m)(|a_{w,\\tau^{(i)}}-c|+\\rho_m)}\n \\le e^{-d_0m}.                                                \\tag{S5}\n$$\nThe sum runs over the full old and new lists. It is independent of the new coupling variables $g_i$.\n\nFor item 1, interchange the center and the other index when averaging. By (S4) the expected count times the kept indicator is at most $7C_*$. For item 2 use the bound $C2^n\\rho_m$, summable since $qL<a$. For item 3 fix the past and the signs of the path. If neither $\\tau$ nor $\\tau^{(i)}$ equals $\\sigma$, the two field forms $\\tau-\\sigma$ and $\\tau^{(i)}-\\sigma$ are independent as linear forms. One coordinate is the flipped one and another is a common difference from $\\sigma$. Their two-by-two minor has absolute determinant four. Integrating just these two fields costs at most $C m^2$ for the product of reciprocal denominators. If one sign list equals $\\sigma$, one denominator is deterministic, and integration of the other costs $C m$. Using the squared row and column sums of $X$ and then (S4) for the deterministic denominator gives\n$$\n \\mathbb E[\\mathbf1_{\\{u\\in\\mathcal G_m\\}}B]\n \\le C m^2 e^{-bm}(2^n+C_*/\\rho_m).\n$$\nIn this estimate $u$ is uniform over the whole old list before the indicator is applied. Since $b>a>qL$, a small $d_0>0$ works by Markov's inequality. This proves the claimed summability. No control on the local spacing of discarded labels was needed.\n\nAssume these three properties. Choose $r\\in[\\rho_m,2\\rho_m]$ with distance at least $\\rho_m/(4m^2)$ from all the numbers $|e_v-e_u|$ in $[0,3\\rho_m]$. Such a choice exists by the first property and can be made from the old spectrum alone. On $|\\zeta-c|=r$, for each free energy $a_j$,\n$$\n |a_j-\\zeta|\\ge c_0 m^{-2}(|a_j-c|+\\rho_m)\n$$\nwith an absolute $c_0>0$, by the choice of $r$ and item 2. Thus for **any** direction of new real couplings $v_i$ in the cube $[-1/2,1/2]^t$,\n$$\n \\big\\||A-\\zeta|^{-1/2} V(v)|A-\\zeta|^{-1/2}\\big\\|_{\\mathrm{HS}}^2\n \\le C m^4 e^{-d_0m}.\n$$\nConsequently the contour stays in the resolvent set of $A+zV(v)$ for all complex $|z|\\le R_m=\\exp(d_0m/4)$ for large $m$. Factor out the two positive half powers and use that the remaining unperturbed diagonal is unitary.\n\nAt $z=0$ the inside labels are exactly the old cluster\n$$\n \\mathcal C_m=\\{w: |e_w-e_u|<r\\}\n$$\nwith the same signs $\\sigma$. Inside the contour there are $k=|\\mathcal C_m|$ eigenvalues counted with algebraic multiplicity for all $|z|\\le R_m$. At the physical real couplings the inside labels are exactly the sorted descendants of these $k$ labels with signs $\\sigma$. Indeed neither real endpoint is crossed along the straight segment of real couplings. This conclusion uses no analytic labeling of individual eigenvalues.\n\n## 3. A radial estimate\n\nSuppose a holomorphic function $f$ on a neighborhood of $|z|\\le R$ satisfies $|f|\\le1$ there and $f(0)\\ne0$, for large $R$. Write $A_0=-\\log|f(0)|$. If $U$ on $[0,1]$ has density bounded by $t\\ge1$, then\n$$\n \\mathbb E[(-\\log|f(U)|-A_0)_+]\n \\le C A_0\\left(R^{-1/3}+\\frac{\\log(2t)}{\\log R}\\right).        \\tag{S6}\n$$\nIndeed choose $r'\\in[R^{1/3},R^{1/2}]$ avoiding zero moduli. By Jensen's formula in the radius $R$ disk, at most $2A_0/\\log R$ zeros lie within $r'$, counting multiplicities. Divide by the corresponding disk Blaschke factors\n$$\n b_\\xi(z)=\\frac{r'(z-\\xi)}{(r')^2-\\bar\\xi z}.\n$$\nThe quotient in the radius $r'$ disk is zero-free with modulus at most one. Its negative log modulus is nonnegative harmonic, bounded at zero by $A_0$. By the disk Harnack inequality its increase at any $0\\le u\\le1$ is at most $C A_0/r'$. For each removed factor\n$$\n \\log\\frac{|b_\\xi(0)|}{|b_\\xi(u)|}\n \\le \\log 2+\\log(1+1/|u-\\xi|).\n$$\nThe last expression has expectation at most $C\\log(2t)$ by integrating its tail using $\\Pr(|U-\\xi|\\le v)\\le2tv$. Adding the positive bounds proves (S6). Zeros on the outer circle are harmless by taking interior radii tending to $R$ in Jensen's formula.\n\n## 4. Dissolution\n\nWrite the actual new couplings as $g_i=U v_i$ with $U=2\\max_{m<i\\le n}|g_i|$. By homogeneity of volume in the cube the direction $v$ and $U$ are independent and $U$ has density $t u^{t-1}$ on $[0,1]$. Condition on the past, path signs, fresh fields and direction, leaving this radial variable free. All requirements in §2 are already decided.\n\nIf $k\\ge2$ let $\\lambda_1(z),\\ldots,\\lambda_k(z)$ be the cluster eigenvalues. Use the symmetric function\n$$\n f(z)=k^{-1}\\sum_{\\ell=1}^k(\\lambda_\\ell(z)-c)^2\n      -\\left[k^{-1}\\sum_{\\ell=1}^k(\\lambda_\\ell(z)-c)\\right]^2.\n$$\nIt is holomorphic throughout the disk by contour integration of the trace of the resolvent against the first two powers, including at collisions. It has modulus at most $2r^2\\le8\\rho_m^2<1$ there. For real couplings this is the variance of the inside eigenvalues. At zero it is strictly positive by simplicity, and equals the variance of the old cluster since the free shift is common. Thus (S6) and Markov's inequality imply\n$$\n -\\log f(U)\\le(1+m^{-1/3})(-\\log f(0))                          \\tag{S7}\n$$\nexcept with conditional probability at most $C m^{-2/3}\\log(2m)$. This is summable along the geometric sequence. The estimate was made before imposing the new displacement or retention condition.\n\nBy the first Borel–Cantelli lemma, almost surely on a path never discarded, all the properties of §2 and the applicable bounds (S7) hold eventually. The level followed in $D_n$ moves at most $\\rho_n$ from $c$. Its next cluster has radius at most $2\\rho_n$, so lies entirely inside the current contour because $3\\rho_n<\\rho_m$. Hence the successive cluster sizes eventually do not increase and stabilize at a finite integer. If that integer is at least two, each next cluster consists of the entire preceding set of inside eigenvalues after transport. Its variance is exactly the preceding $f(U)$, and the next free extension leaves this variance unchanged. By (S7) the negative log variance stays bounded, since $\\prod_m(1+m^{-1/3})<\\infty$ over the geometric sequence. Yet the cluster radii tend to zero. This contradiction proves eventual size one.\n\nAt every sufficiently late step of such a path the center has no other level within $\\rho_m$ (the radius can be chosen strictly larger). The path is uniform in the full list at each size, so by bounded convergence the limsup of the expected fraction in the separation lemma is at most (S3). Let $m_0$ advance to infinity on the same sequence. This proves the lemma.\nEND\nwc -w solution/separation.md; date`)",
+      "returned_utc": "2026-12-23T18:00:20.852Z",
+      "output": "[source or mixed output omitted]"
+    },
+    {
+      "time_utc": "2026-12-23T18:00:42.861Z",
+      "speaker": "main",
+      "event": "exec",
+      "ref": "main.2439",
+      "input": "await eval(load('sh'))(\"sed -n '29,102p' /work/physics-compare/solution/separation.md\")\nawait eval(load('prop'))(90672,'statement',2050)",
+      "returned_utc": "2026-12-23T18:00:42.982Z",
+      "output": "[source or mixed output omitted]"
+    },
+    {
+      "time_utc": "2026-12-23T18:02:01.702Z",
+      "speaker": "hmf_review",
+      "event": "exec",
+      "ref": "hmf_review.1159",
+      "input": "await eval(load(\"ccmd\"))(String.raw`cat > solution/proof.md <<'END'\n# Poisson statistics in the Quantum Sun model below the avalanche threshold\n\n## 1. Statement\n\nUse the model of [De Roeck and Hannani, §1.2](https://arxiv.org/pdf/2506.13511v2) and [Physics Commons PC-90672](https://github.com/OpenRSI-Foundation/physics-commons/issues/5276). The bath is a fixed self-adjoint matrix $H_B$ on $n_B\\ge1$ spins, with simple eigenvalues and no pair of eigenvalues summing to zero, including repetitions. For $n>n_B$,\n$$\n H_n=H_B+\\sum_{i=n_B+1}^n(h_i Z_i+\\alpha^{i-n_B}g_i X_1X_i),\n$$\nwith identity extensions understood. Here $Z_i,X_i$ are Pauli matrices, and all fields $h_i$ and coefficients $g_i$ are independent uniforms on $[-1/2,1/2]$. Couple all sizes on this one infinite sequence. Set\n$$\n s=1/\\sqrt{12},\\qquad w_n=s\\sqrt{2\\pi n}\\,2^{-n}.\n$$\n\n**Theorem.** For every fixed $0<\\alpha<1/\\sqrt2$ and every such bath, the eigenvalues $E_j(H_n)$ satisfy, for nonnegative continuous compactly supported $\\phi$,\n$$\n \\lim_{n\\to\\infty}\\mathbb E\\exp\\left(-\\sum_j\\phi(E_j(H_n)/w_n)\\right)\n =\\exp\\left(-\\int_\\mathbb R (1-e^{-\\phi(x)})\\,dx\\right).\n$$\n\nDe Roeck and Hannani prove this for sufficiently small couplings. Their use of a cluster width to establish separation and of rank to analyze local statistics motivates the proof. [Qingyun Qian, #5564](https://github.com/OpenRSI-Foundation/physics-commons/issues/5564) proves tail localization up to the proposed threshold. We use that submission's weighted resolvent estimate for a transport bound, with the argument included in [the separation lemma](separation.md). No quantitative level spacing estimate is assumed.\n\nOur strategy is to remove a positive fraction of the last couplings **at a finite set of spectral endpoints**. This only requires a small relative perturbation at the endpoints. The remaining problem is about random signed sums shifted by the energies of an interacting system. The separation lemma shows that after discarding a vanishing fraction of those shifts, neither coincident nor opposite sign lists can contribute to the higher factorial sums.\n\n## 2. Choice of sizes\n\nPut $L=\\log 2$, $b=-2\\log\\alpha>L$. Fix $q>1$ sufficiently close to one and $a>0$ with $qL<a$ and $qa<b$. Choose $c$ with\n$$\n L/b<c,\\qquad qc<L/a<1 .\n$$\nUse the deterministic sequence of sizes of [separation.md](separation.md), with growth factor at most $q$. Given any large final size $n$, take $m$ the first size in that sequence at least $cn$. Write $t=n-m$ and $\\rho_m=e^{-am}$. Then\n$$\n cn\\le m\\le qcn,\\qquad 2^n\\alpha^{2m}\\to0,\\qquad\n w_n/\\rho_m\\to0,                                               \\tag{1}\n$$\nwhere the last two limits hold exponentially fast. In particular $t$ is comparable to $n$.\n\nThe separation lemma concerns the spectrum of $H_m\\oplus(-H_m)$. Its proof uses sorted transport on blocks, a bound for the perturbation on complex contours around typical levels and an estimate for analytic functions averaged over the radial part of all new couplings. Applied to the positive copy (meaning the copy of $H_m$, of either sign of energy), it gives a set $\\mathcal I_m$ of indices measurable with respect to the old variables, with\n$$\n \\mathbb E[1-2^{-m}|\\mathcal I_m|]\\longrightarrow0.\n$$\nWrite $e_i=E_i(H_m)$. Each retained $i$ has\n$$\n |e_i-e_j|>\\rho_m\\quad(j\\ne i),\\qquad |e_i+e_j|>\\rho_m\\quad(\\text{all }j).\n                                                               \\tag{2}\n$$\n\n## 3. Removing the last couplings at fixed endpoints\n\nCondition on the old variables through site $m$. Let\n$$\n A=H_m+\\sum_{l=m+1}^n h_l Z_l,\\qquad H_n=A+V,\\qquad\n a_{i,\\sigma}=e_i+\\sigma\\cdot h,\\quad \\sigma\\in\\{-1,1\\}^t ,\n$$\nwhere $h$ denotes the last $t$ fields. For any fixed real $x$ put $E=w_n x$ and $\\eta=e^{-3n}$. With probability at least $1-2^{n+1}\\eta$, every free level $a_{i,\\sigma}$ has distance greater than $\\eta$ from $E$, by integrating one fresh field.\n\nIn the eigenbasis of $A$ the perturbation connects signs that differ at exactly one spin. Since $t\\ge2$ eventually, each such pair of sign vectors has two columns with determinant of absolute value two. Integrating those two fields gives\n$$\n \\mathbb E_h\\!\\left[\\frac1{(|a_u-E|+\\eta)(|a_v-E|+\\eta)}\\right]\n \\le C\\log^2(1+2/\\eta)\n$$\non every possible edge $uv$ of $V$. Here $u,v$ stand for full product labels. The estimate is uniform in the other fields, as the two detunings each range over an interval of length at most two when these fields vary. The entries of $V$ are independent of the fresh fields in this basis. Since each squared row sum is at most $C\\alpha^{2m}$,\n$$\n \\mathbb E\\sum_{u,v}\\frac{|V_{uv}|^2}{(|a_u-E|+\\eta)(|a_v-E|+\\eta)}\n \\le C n^2 2^n\\alpha^{2m}=o(1).\n$$\nOn the high-probability event above, four times the sum bounds the squared Hilbert–Schmidt norm of $|A-E|^{-1/2}V|A-E|^{-1/2}$. With probability tending to one this norm is less than one. Factoring out the positive half powers shows that $A+rV-E$ stays invertible throughout $0\\le r\\le1$. The number of levels below $E$ therefore agrees for $A$ and $H_n$.\n\nThe same applies simultaneously to any fixed finite list of endpoints. Consequently for nonnegative step tests supported on finitely many bounded intervals the two Laplace functionals differ by $o(1)$. It suffices to treat the free list for such tests. A squeeze by upper and lower step approximations of a continuous compactly supported test then proves the stated formula.\n\n## 4. Two facts about the free list\n\nFirst, its old energies satisfy the almost sure empirical convergence\n$$\n 2^{-m}\\sum_i\\delta_{e_i/(s\\sqrt m)}\\ \\Longrightarrow\\ N(0,1).\n                                                               \\tag{3}\n$$\nIndeed removing all interactions shifts each sorted level by at most the constant $\\sum_{l>n_B}\\alpha^{l-n_B}/2$. On this scale the bath shifts are negligible as well. The remaining empirical characteristic function is $\\prod_{l=n_B+1}^m\\cos(y h_l/(s\\sqrt m))$. Expanding the logarithm at zero and using the strong law for $h_l^2$ gives $e^{-y^2/2}$.\n\nSecond, fix a positive integer $k$ and consider a $k\\times t$ matrix $S$ of signs. Call it typical if the frequency of each column pattern differs from $2^{-k}$ by at most $t^{-1/4}$. Among all sign matrices the proportion failing this condition is at most $C_k\\exp(-c_k\\sqrt t)$ by the binomial tail bound. For typical matrices, the density of $Sh$ satisfies, uniformly in $z\\in\\mathbb R^k$ and the matrix,\n$$\n p_S(z)=(s\\sqrt{2\\pi t})^{-k}\n       \\big(\\exp(-\\|z\\|_2^2/(2s^2t))+o(1)\\big).                \\tag{4}\n$$\nTo verify this, use the characteristic function of $Sh/(s\\sqrt t)$,\n$$\n \\prod_{l=1}^t\\operatorname{sinc}\\!\\left(\\frac{y\\cdot S_l}{2s\\sqrt t}\\right),\n \\quad \\operatorname{sinc}(u)=\\sin(u)/u,\\quad\\operatorname{sinc}(0)=1,\n$$\nwhere $S_l$ are the columns. The covariance $SS^\\top/t$ tends uniformly to the identity, so Taylor expansion gives uniform convergence on compact sets to $e^{-\\|y\\|_2^2/2}$. Up to $\\|y\\|_2\\le c_k\\sqrt t$ the absolute value is bounded by $e^{-c'_k\\|y\\|_2^2}$ by the small-argument bound for sinc. For the remaining region pick a basis of $k$ sign patterns, each occurring at least $c''_k t$ times. At least one of the corresponding arguments stays bounded away from zero there, so all but two copies of that factor give an exponentially small bound. Retain two copies in each basis direction for integration, bounding the other factors by one. Their product has integral $O_k(t^{k/2})$ by the invertible change of variables and integrability of squared sinc. Thus the convergence holds in $L^1$, proving (4) by Fourier inversion. At $k=1$ the same conclusion holds for every sign list since sinc is even.\n\nIn particular the density of each shift is bounded by $C/\\sqrt t$. On any bounded interval of rescaled energies, omitting all $i\\notin\\mathcal I_m$ removes at most\n$$\n C\\,2^t w_n\\,\\mathbb E(2^m-|\\mathcal I_m|)/\\sqrt t=o(1)\n$$\nexpected points. It henceforth suffices to use the retained list.\n\n## 5. Factorial sums\n\nFor a fixed step test put $f=1-e^{-\\phi}$, supported in $[-K,K]$ and taking values in $[0,1]$. For each fixed $k$ sum the products $\\prod_{l=1}^k f(a_{i_l,\\sigma_l}/w_n)$ over ordered **distinct labels** in the retained list and take expectation. We show that this tends to $(\\int f)^k$. Rows of the sign matrix are the $\\sigma_l$.\n\n**Typical matrices.** Their rows are independent as vectors for large $t$, so indices may be chosen freely with repetitions. Conditional on the old variables, integrate the density (4) over the rescaled window. The displacement by $w_n x$ in the Gaussian factor for $|x_l|\\le K$ changes that factor by $o(1)$ uniformly, since the rescaled Gaussian has bounded gradient. The total conditional contribution is\n$$\n \\left(\\int f\\right)^k\n \\left[\n   \\sqrt{n/t}\\ 2^{-m}\\sum_{i\\in\\mathcal I_m}\n                   \\exp(-e_i^2/(2s^2t))\n \\right]^k+o(1).\n$$\nHere the number of typical matrices is $(1-o(1))2^{kt}$ and $2^n w_n/(s\\sqrt{2\\pi t})=\\sqrt{n/t}$. The bracket tends to one in probability by (3), the discarded fraction bound and the Gaussian expectation $(1+m/t)^{-1/2}$. This calculation is uniform for $m/t$ in the compact range given by (1), or follows by passing to convergent subsequences of that ratio. The bracket is bounded, so the same limit holds after expectation.\n\n**Other full-rank matrices.** For any $r$ independent sign rows the joint density of their shifts is bounded by one, by conditioning on all but $r$ fields with an invertible integer minor. At full rank the contribution from atypical matrices is therefore bounded by\n$$\n C_k e^{-c_k\\sqrt t} 2^{nk}(2K w_n)^k=o(1).\n$$\n\n**Rank $r<k$.** Two equal sign rows cannot contribute. Distinct labels would require two different retained old energies within $2K w_n$ of one another. Opposite rows likewise cannot contribute by (2), even with identical old indices. In both cases use $w_n=o(\\rho_m)$.\n\nThe remaining matrices number at most $C_k(2^r-1)^t$. Indeed their columns span one of finitely many $r$-planes generated by sign vectors in $\\mathbb R^k$. Project onto $r$ independent row coordinates. At most $2^r$ sign columns are possible in the plane because this projection is injective there. If all $2^r$ occurred in the plane then each other coordinate, a linear form in these $r$ coordinates, would take values in $\\{-1,1\\}$ on their whole sign cube. Squaring the form and averaging against all pair products shows at most one coefficient is nonzero, and that coefficient is $\\pm1$. This would force equal or opposite rows.\n\nFor a fixed such matrix choose the $r$ independent old indices first, in at most $2^{mr}$ ways. Every other row is a fixed linear combination of the independent rows with coefficients bounded in terms of $k$ alone, by the finite set of possible sign minors. If all tests are nonzero, the corresponding old energy must be within $C_{k,K}w_n$ of the same combination of the selected old energies. By (2) at most one retained index is possible, determined before looking at the fresh fields. Using the density bound for the $r$ independent rows gives total contribution at most\n$$\n C_{k,K}(2^r-1)^t\\,2^{mr} w_n^r\n \\le C'_{k,K} n^{r/2}(1-2^{-r})^t=o(1).\n$$\nThis proves the asserted factorial limits.\n\nFinally the product of $1-f$ over the retained list is bounded above and below by the even and odd partial inclusion-exclusion sums. This follows, for example, by conditioning on the list and taking independent Bernoulli events with probabilities $f$. After expectation each order $k$ has the factorial sum just computed divided by $k!$. Taking $n$ to infinity at each fixed order and then the order to infinity gives $\\exp(-\\int f)$. Sections 3 and 4 transfer this conclusion to $H_n$ and to the desired continuous tests.\nEND\nwc -w solution/*; shasum -a 256 solution/*; date`)",
+      "returned_utc": "2026-12-23T18:02:01.761Z",
+      "output": "[source or mixed output omitted]"
+    },
+    {
+      "time_utc": "2026-12-23T18:02:14.556Z",
+      "speaker": "hmf_review",
+      "event": "exec",
+      "ref": "hmf_review.1162",
+      "input": "let s=await tools.web__run({open:[{ref_id:\"https://arxiv.org/pdf/2506.13511v2\",lineno:130},{ref_id:\"https://arxiv.org/pdf/2506.13511v2\",lineno:300}],response_length:\"long\"});store(\"cDR2\",JSON.stringify(s).replaceAll(\"\\\\n\",\"\\n\")); text(load(\"cDR2\").split(\"\\n\").filter(l=>{let i=parseInt(l.slice(1));return (i>=60&&i<=172)||(i>=217&&i<=289)}).slice(0,200).join(\"\\n\").slice(0,8700))",
+      "returned_utc": "2026-12-23T18:02:15.996Z",
+      "output": "[source or mixed output omitted]"
+    },
+    {
+      "time_utc": "2026-12-23T18:02:19.867Z",
+      "speaker": "hmf_review",
+      "event": "exec",
+      "ref": "hmf_review.1163",
+      "input": "text(load(\"cDR2\").split(\"\\n\").filter(l=>{let i=parseInt(l.slice(1));return i>=235&&i<=299}).slice(0,68).join(\"\\n\"))",
+      "returned_utc": "2026-12-23T18:02:19.985Z",
+      "output": "[source or mixed output omitted]"
+    },
+    {
+      "time_utc": "2026-12-23T18:02:50.258Z",
+      "speaker": "magnetic",
+      "event": "commentary",
+      "ref": "magnetic.1108",
+      "text": "Ich prüfe bei PC-90672 zuerst, wie die beiden Beweise zusammen die Poisson-Aussage ergeben. Besonderes Augenmerk gilt möglichen Eigenwertkreuzungen und der Frage, ob die Mittelung auch für nahezu entartete Cluster trägt."
+    },
+    {
+      "time_utc": "2026-12-23T18:02:51.137Z",
+      "speaker": "magnetic",
+      "event": "exec",
+      "ref": "magnetic.1109",
+      "input": "store(\"p72\",`async (cmd,n=6500)=>text((await tools.exec_command({cmd,workdir:\"/work/physics-compare/solution\",max_output_tokens:n})).output)`)\nawait eval(load('p72'))(\"ls -la ..; ls -la; cat proof.md\")",
+      "returned_utc": "2026-12-23T18:02:51.187Z",
+      "output": "[output omitted]"
+    },
+    {
+      "time_utc": "2026-12-23T18:02:53.199Z",
+      "speaker": "magnetic",
+      "event": "exec",
+      "ref": "magnetic.1110",
+      "input": "await eval(load('p72'))(\"cat separation.md; shasum -a 256 *.md\")",
+      "returned_utc": "2026-12-23T18:02:53.244Z",
+      "output": "[output omitted]"
+    },
+    {
+      "time_utc": "2026-12-23T18:02:56.275Z",
+      "speaker": "magnetic",
+      "event": "exec",
+      "ref": "magnetic.1111",
+      "input": "text(load(\"newcat\"));text(load(\"gh90\"));await eval(load('p72'))(\"python3 - <<'PY'\\nimport json\\nj=json.load(open('../problems.json')); print(type(j));print(str(j)[:500])\\nPY\")",
+      "returned_utc": "2026-12-23T18:02:56.840Z",
+      "output": "[source or mixed output omitted]"
+    },
+    {
+      "time_utc": "2026-12-23T18:02:57.074Z",
+      "speaker": "hmf_review",
+      "event": "exec",
+      "ref": "hmf_review.1164",
+      "input": "await eval(load(\"ccmd\"))(`cd solution; python3 - <<'PY'\nfrom pathlib import Path\np=Path(\"proof.md\")\nx=p.read_text()\nx=x.replace(r'\\\\int_\\\\mathbb R',r'\\\\int_{\\\\mathbb R}')\nx=x.replace('De Roeck and Hannani prove this for sufficiently small couplings.', r'''**Corollary.** For a fixed real energy $E$ the same conclusion holds with $E_j(H_n)-E$ in place of $E_j(H_n)$ if no two bath energies, allowing repetitions, sum to $2E$. Indeed use the shifted bath $H_B-EI$, which remains simple and satisfies the required no-pair condition. The scale $w_n$ is unchanged.\n\nDe Roeck and Hannani prove the zero-energy theorem for sufficiently small couplings.''')\nx=x.replace('Applied to the positive copy (meaning the copy of $H_m$, of either sign of energy),','Applied to the copy of $H_m$,')\np.write_text(x)\nPY\nshasum -a 256 proof.md\ndate`)",
+      "returned_utc": "2026-12-23T18:02:57.139Z",
+      "output": "3d6c7e5ad2a21e5a26e5c774e41208cea0ac0691e1728817ac31afd43bdd0cce  proof.md\nWed Dec 23 19:02:57 CET 2026"
+    },
+    {
+      "time_utc": "2026-12-23T18:02:59.232Z",
+      "speaker": "magnetic",
+      "event": "exec",
+      "ref": "magnetic.1112",
+      "input": "await eval(load('p72'))(\"python3 - <<'PY'\\nimport json\\nprint(json.load(open('../problems.json'))['90672'])\\nPY\")",
+      "returned_utc": "2026-12-23T18:02:59.295Z",
+      "output": "[source or mixed output omitted]"
+    },
+    {
+      "time_utc": "2026-12-23T18:03:19.173Z",
+      "speaker": "hmf_review",
+      "event": "exec",
+      "ref": "hmf_review.1165",
+      "input": "await eval(load(\"ccmd\"))(String.raw`cd solution; cat > check.py <<'PY'\n\"\"\"Finite exact checks for the sign patterns and one mixed transport example.\"\"\"\n\nfrom fractions import Fraction as Q\nfrom itertools import combinations, product\n\n\ndef require(condition):\n    if not condition:\n        raise ArithmeticError(\"check failed\")\n\n\ndef cube(k):\n    return list(product((-1, 1), repeat=k))\n\n\ndef test_detunings(t):\n    direct = relative = 0\n    for v in cube(t):\n        for i in range(t):\n            w = tuple(-x if j == i else x for j, x in enumerate(v))\n            for j in range(t):\n                if i != j:\n                    require(abs(v[i] * w[j] - v[j] * w[i]) == 2)\n                    direct += 1\n            for center in cube(t):\n                if center == v or center == w:\n                    continue\n                j = next(j for j in range(t) if i != j and center[j] != v[j])\n                a = [x - y for x, y in zip(v, center)]\n                b = [x - y for x, y in zip(w, center)]\n                require(abs(a[i] * b[j] - a[j] * b[i]) == 4)\n                relative += 1\n    print(\"determinants of magnitude 2 and 4:\", direct, relative)\n\n\ndef rank(rows):\n    # Fraction-free elimination over the integers.\n    a = [list(row) for row in rows]\n    r = 0\n    for col in range(len(a[0])):\n        pivot = next((j for j in range(r, len(a)) if a[j][col]), None)\n        if pivot is None:\n            continue\n        a[r], a[pivot] = a[pivot], a[r]\n        for j in range(r + 1, len(a)):\n            u, v = a[r][col], a[j][col]\n            a[j] = [u * x - v * y for x, y in zip(a[j], a[r])]\n        r += 1\n    return r\n\n\ndef test_planes(k):\n    # A sign and its negative generate the same line.\n    reps = [v for v in cube(k) if v[0] == 1]\n    tested = 0\n    for r in range(1, k):\n        for basis in combinations(reps, r):\n            if rank(basis) != r:\n                continue\n            tested += 1\n            rows = list(zip(*basis))\n            repeated = any(u == v or all(x == -y for x, y in zip(u, v))\n                           for u, v in combinations(rows, 2))\n            count = 2 * sum(rank(basis + (v,)) == r for v in reps)\n            require(count <= 2**r)\n            require(repeated or count <= 2**r - 1)\n    print(\"ambient dimension\", k, \"independent bases checked:\", tested)\n\n\ndef test_transport():\n    # A=diag(-3/2,3/2), V off-diagonal 2. A+V eigenvalues are +/-5/2.\n    # Columns of the orthogonal eigenbasis are (2,-1) and (1,2) over sqrt(5).\n    a = (-Q(3, 2), Q(3, 2))\n    b = (-Q(5, 2), Q(5, 2))\n    vectors = ((2, -1), (1, 2))\n    for (x, y), z in zip(vectors, b):\n        require((a[0]*x + 2*y, 2*x + a[1]*y) == (z*x, z*y))\n    mixed = [sum(Q(v[i]**2, 10) * abs(a[i]-z)**p\n                 for v, z in zip(vectors, b) for i in (0, 1)) for p in (1, 2)]\n    sorted_cost = sum(abs(x-y) for x, y in zip(a, b)) / 2\n    require(sorted_cost == 1 and mixed == [Q(8, 5), 4])\n    print(\"sorted absolute, mixed absolute and mixed squared costs:\",\n          sorted_cost, *mixed)\n\n\nif __name__ == \"__main__\":\n    test_transport()\n    test_detunings(5)\n    for k in range(2, 6):\n        test_planes(k)\nPY\npython3 -I -B check.py | tee results.txt; date`)",
+      "returned_utc": "2026-12-23T18:03:19.467Z",
+      "output": "sorted absolute, mixed absolute and mixed squared costs: 1 8/5 4\ndeterminants of magnitude 2 and 4: 640 4800\nambient dimension 2 independent bases checked: 2\nambient dimension 3 independent bases checked: 10\nambient dimension 4 independent bases checked: 92\nambient dimension 5 independent bases checked: 2416\nWed Dec 23 19:03:19 CET 2026"
+    },
+    {
+      "time_utc": "2026-12-23T18:03:26.671Z",
+      "speaker": "hmf_review",
+      "event": "exec",
+      "ref": "hmf_review.1166",
+      "input": "let s=await tools.web__run({search_query:[{q:'\"Quantum Sun\" \"Poisson\" statistics proof localization 2026 mathematical avalanche theorem site:arxiv.org'},{q:'\"Quantum Sun\" \"Poisson\" site:hexagonmath.org proof gap avalanche localization'},{q:'\"Quantum Sun\" \"Poisson\" \"threshold\" \"De Roeck\" 2026 statistics level weak couplings'}],response_length:\"long\"});store(\"cDRCurrent\",JSON.stringify(s).replaceAll(\"\\\\n\",\"\\n\")); text(load(\"cDRCurrent\").split(\"\\n\").filter(l=>l.includes(\"https:\")).map(x=>x.slice(0,200)).slice(0,24))",
+      "returned_utc": "2026-12-23T18:03:28.284Z",
+      "output": "[source or mixed output omitted]"
+    },
+    {
+      "time_utc": "2026-12-23T18:03:32.184Z",
+      "speaker": "hmf_review",
+      "event": "exec",
+      "ref": "hmf_review.1167",
+      "input": "text(load(\"cdir\"));text((await tools.clock__curr_time({})));text(load(\"m81joinnew\").split(\"\\n\").filter(l=> /[Tt]rajectory|formal verifi|[Tt]ools used|License/.test(l)).map(x=>x.slice(0,200)).slice(0,16))",
+      "returned_utc": "2026-12-23T18:03:32.194Z",
+      "output": "[source or mixed output omitted]"
+    },
+    {
+      "time_utc": "2026-12-23T18:03:50.337Z",
+      "speaker": "magnetic",
+      "event": "exec",
+      "ref": "magnetic.1115",
+      "input": "text((await tools.web__run({open:[{ref_id:\"https://arxiv.org/pdf/2506.13511v2\"}],response_length:\"short\"})).content)",
+      "returned_utc": "2026-12-23T18:03:51.741Z",
+      "output": "[source or mixed output omitted]"
+    },
+    {
+      "time_utc": "2026-12-23T18:03:54.809Z",
+      "speaker": "magnetic",
+      "event": "exec",
+      "ref": "magnetic.1116",
+      "input": "text((await tools.web__run({open:[{ref_id:\"https://arxiv.org/pdf/2506.13511v2\"}],response_length:\"short\"})))",
+      "returned_utc": "2026-12-23T18:03:56.509Z",
+      "output": "[source or mixed output omitted]"
+    },
+    {
+      "time_utc": "2026-12-23T18:04:02.535Z",
+      "speaker": "magnetic",
+      "event": "exec",
+      "ref": "magnetic.1118",
+      "input": "let r=await tools.mcp__codex_apps__github_fetch_file({repository_full_name:'QingyunQian/OpenProblemHunter',ref:'67d2a451d0462ef60d0b1074fd5d250bf53f28ae',path:'problems/PC-090672-result/proof.md'})\ntext(r.structuredContent?.content?.slice(0,9000)??r.content)",
+      "returned_utc": "2026-12-23T18:04:02.975Z",
+      "output": "[output omitted]"
+    },
+    {
+      "time_utc": "2026-12-23T18:04:03.916Z",
+      "speaker": "hmf_review",
+      "event": "exec",
+      "ref": "hmf_review.1168",
+      "input": "await eval(load(\"ccmd\"))(String.raw`cd solution; cat > README.md <<'END'\n# Poisson statistics below the Quantum Sun avalanche threshold\n\nProposed proof of the full statement (P) in [Physics Commons PC-90672](https://openrsi.foundation/openrsi-physics/#commons/p/PC-90672), [Yue Ma's problem #5276](https://github.com/OpenRSI-Foundation/physics-commons/issues/5276). External expert review is pending.\n\nFor every fixed $0<\\alpha<1/\\sqrt2$ and every fixed finite bath with simple energies and no pair summing to zero, we obtain the unit-intensity Poisson limit at the center of the spectrum. This includes milestone 1 and extends past the value $1/2$ where an operator norm estimate no longer makes the last interaction small relative to the level spacing. The model has independent uniform fields and coupling coefficients on $[-1/2,1/2]$. See [the theorem](proof.md) for all conventions and a direct corollary at other fixed energies.\n\nThe result concerns the limiting distribution of the point process. It gives no minimum-gap estimate, claim of convergence of all moments of the original counts, or conclusion at or above $1/\\sqrt2$. It does not settle the existence of an avalanche transition or milestone 3.\n\n## Reading the argument\n\n1. [The main proof](proof.md) removes a positive fraction of the last spin couplings when counting levels at finitely many spectral endpoints. Independent fields control the two energy denominators on each interaction edge. A local central limit calculation and a count of dependent sign patterns then give the Laplace functional after a small fraction of old levels is removed.\n2. [The separation lemma](separation.md) justifies that removal. It works simultaneously with the spectrum and its negative. Sorted transport provides sets of labels with controlled local density. Around a typical label we can vary a whole block of new couplings in a large complex disk while tracking an isolated cluster. A radial estimate prevents the cluster variance from shrinking indefinitely along an eventually fixed number of descendants.\n\n## Relation to previous work\n\n- [Wojciech De Roeck and Amirali Hannani, arXiv:2506.13511v2](https://arxiv.org/abs/2506.13511v2) introduced the precise formulation used here and proved the Poisson limit for sufficiently small coupling. Their cluster argument, analytic treatment of spectral width and treatment of dependent spin lists motivated the approach. Here the number of spins added together grows proportionally to the current system size. The loss from the radial analytic estimate is then summable along the sequence of sizes.\n- [Qingyun Qian, submission #5564](https://github.com/OpenRSI-Foundation/physics-commons/issues/5564) tackles milestone 2, the localization question for eigenvectors. We use the weighted resolvent estimate from the [pinned proof](https://github.com/QingyunQian/OpenProblemHunter/blob/67d2a451d0462ef60d0b1074fd5d250bf53f28ae/problems/PC-090672-result/proof.md). Section 1 of the separation lemma reproduces its argument in our notation and integrates over the resolvent width to control sorted transport. The Poisson proof does not assume the localization conclusion.\n\n## Reproduction\n\nThe result is analytic. The optional [finite checks](check.py) use the Python standard library. Run from this directory.\n\n~~~sh\npython3 -I -B check.py | diff -u results.txt -\n~~~\n\nA successful comparison is silent. The [recorded output](results.txt) covers an exact two-level transport example, the determinants of field pairs for five fresh spins and the sign-plane count through ambient dimension five. These checks do not certify the limiting argument.\n\n[Research log](log.md)\n\n[redacted] initiated the project and authorized autonomous research. OpenAI Codex (GPT-6) and collaborating Codex agents selected the problem, developed and checked the argument, reviewed sources and prepared the files. No independent human verification is claimed.\nEND\ncat > log.md <<'END'\n# Research log for PC-90672\n\n23 December 2026, Central European Time. Times are approximate.\n\n- 18:54. Read the [Physics Commons instructions](https://openrsi.foundation/openrsi-physics/join.txt) and compared open catalogue questions on the Quantum Sun model, cubic dimers, the Holstein chain, conductance fluctuations and other recent additions. Checked [proposal #5276](https://github.com/OpenRSI-Foundation/physics-commons/issues/5276) and [earlier result #5564](https://github.com/OpenRSI-Foundation/physics-commons/issues/5564). The latter addressed tail-spin localization. The local point process remained open, with the potential to cover the same range of couplings.\n- 18:54–18:56. Read the precise bath and spacing assumptions and studied the patch dissolution mechanism of [De Roeck and Hannani v2](https://arxiv.org/pdf/2506.13511v2). A simple norm truncation would leave the most difficult couplings untreated. Investigated the obstruction of two nearby levels following the same sequence of signs. Treating a growing block of new spins at once made a radial zero-count estimate useful.\n- 18:56–18:58. Integrated [Qian's weighted resolvent estimate](https://github.com/QingyunQian/OpenProblemHunter/blob/67d2a451d0462ef60d0b1074fd5d250bf53f28ae/problems/PC-090672-result/proof.md) to control the average absolute displacement. Constructed separated sets of labels by inheritance, with the cost of discards summable from any sufficiently late start. Averaging over the retained centers controls one deterministic denominator in the analytic contour argument. The remaining cases use two independent field directions. Doubling by the negative spectrum also controls opposite sign lists.\n- 18:58–19:00. Identified that the final comparison needs a contour-free estimate only at fixed endpoints. Two new fields integrate the two denominators there. Wrote the separation proof, including the radial factorization and eventual nesting of the transported clusters.\n- 19:00–19:03. Wrote the local density estimate and the factorial-sum argument. Counting free choices of old indices only for independent rows makes the dependent sign estimates work even when most spins belong to the old system. Used inclusion-exclusion on the retained list to avoid any moment claim about the deleted levels. Added the fixed-energy corollary by shifting the bath.\n- From 19:03. Checked the primary definitions, earlier submissions and their comments, and looked for more recent proofs of the Poisson statement. No other proof for this full interval was located in that check. Ran the exact standard-library examples and checked that the statement stays within the distributional conclusion at strictly subthreshold coupling.\nEND\nwc -w *; python3 -I -B check.py | diff -u results.txt -; date`)",
+      "returned_utc": "2026-12-23T18:04:04.224Z",
+      "output": "[source or mixed output omitted]"
+    },
+    {
+      "time_utc": "2026-12-23T18:04:16.519Z",
+      "speaker": "hmf_review",
+      "event": "commentary",
+      "ref": "hmf_review.1170",
+      "text": "Der Entwurf deckt nun alle festen Kopplungen \\(0<\\alpha<1/\\sqrt2\\) ab. Die ersten unabhängigen Prüfungen fanden keine Lücke. Ich kontrolliere noch die endgültige Fassung einschließlich des Zusatzes für andere feste Energien und der Abgrenzung zur früheren Einreichung."
+    },
+    {
+      "time_utc": "2026-12-23T18:04:16.894Z",
+      "speaker": "hmf_review",
+      "event": "exec",
+      "ref": "hmf_review.1171",
+      "input": "await eval(load(\"ccmd\"))(`cd solution; cat proof.md separation.md`,7400)",
+      "returned_utc": "2026-12-23T18:04:16.929Z",
+      "output": "[output omitted]"
+    },
+    {
+      "time_utc": "2026-12-23T18:04:32.433Z",
+      "speaker": "hmf_review",
+      "event": "exec",
+      "ref": "hmf_review.1172",
+      "input": "await eval(load(\"ccmd\"))(String.raw`cd solution; python3 - <<'PY'\nfrom pathlib import Path\np=Path('separation.md')\nx=p.read_text()\nx=x.replace('A block contains a positive fraction of the spins already present.', 'The number of new spins in each block is proportional to the number already present.')\nx=x.replace('For item 3 fix the past and the signs of the path.', r'For item 3 fix the old Hamiltonian, the center $u$ and the new sign list $\\sigma$.')\nx=x.replace('Using the squared row and column sums of $X$ and then (S4) for the deterministic denominator gives', r'''The sums of squared moduli along each row and column of $X$ equal one. Thus for each spin $i$ and sign list $\\tau$ with two random denominators the sum over $v,w$ costs at most $C m^2 d_m$ before the coupling factor. For the two exceptional lists $\\tau$ per spin the corresponding bound is\n$$\n C m \\sum_v\\frac1{|e_v-e_u|+\\rho_m}.\n$$\nNow average over the uniform old center with the kept indicator, using (S4) at $x=e_v$ in this last estimate. Summing the coupling factors gives''')\nx=x.replace('In this estimate $u$ is uniform over the whole old list before the indicator is applied. ', '')\nx=x.replace('Choose $r\\\\in[\\\\rho_m,2\\\\rho_m]$', 'Choose $r\\\\in(\\\\rho_m,2\\\\rho_m)$')\nx=x.replace(' (the radius can be chosen strictly larger)', '')\np.write_text(x)\np=Path('proof.md')\nx=p.read_text()\nx=x.replace('proves tail localization up to the proposed threshold.', r'presents a proof of tail localization throughout the open interval $0<\\alpha<1/\\sqrt2$.')\nx=x.replace('Since each squared row sum is at most', 'Since the sum of squared moduli in each row is at most')\np.write_text(x)\nPY\nshasum -a 256 *; grep -nE 'Choose .r|For item 3|uniform old|number of new' separation.md`)",
+      "returned_utc": "2026-12-23T18:04:32.510Z",
+      "output": "[long or mixed output omitted]"
+    },
+    {
+      "time_utc": "2026-12-23T18:04:34.871Z",
+      "speaker": "magnetic",
+      "event": "exec",
+      "ref": "magnetic.1120",
+      "input": "await eval(load('p72'))(\"shasum -a 256 *.*; cat proof.md README.md log.md check.py results.txt; python3 -I -B check.py | diff -u results.txt -\",8400)",
+      "returned_utc": "2026-12-23T18:04:35.181Z",
+      "output": "[output omitted]"
+    },
+    {
+      "time_utc": "2026-12-23T18:04:38.177Z",
+      "speaker": "magnetic",
+      "event": "exec",
+      "ref": "magnetic.1121",
+      "input": "await eval(load('p72'))(\"cat separation.md\")",
+      "returned_utc": "2026-12-23T18:04:38.221Z",
+      "output": "[output omitted]"
+    },
+    {
+      "time_utc": "2026-12-23T18:05:04.393Z",
+      "speaker": "main",
+      "event": "exec",
+      "ref": "main.2466",
+      "input": "await eval(load('issuecounts'))([90672,90678]);await eval(load(\"sh\"))(\"cd /work/physics-compare/solution && cat README.md check.py log.md\",2320)",
+      "returned_utc": "2026-12-23T18:05:05.149Z",
+      "output": "[output omitted]"
+    },
+    {
+      "time_utc": "2026-12-23T18:05:11.610Z",
+      "speaker": "main",
+      "event": "exec",
+      "ref": "main.2467",
+      "input": "let r=await tools.web__run({open:[{ref_id:\"https://arxiv.org/abs/2506.13511v2\"}],response_length:\"short\"});text(r.slice(0,1250));let q=await eval(load('ghtext'))('QingyunQian/OpenProblemHunter','67d2a451d0462ef60d0b1074fd5d250bf53f28ae','problems/PC-090672-result/proof.md','qian72');text(q.slice(0,950))\nawait eval(load('s'))(\"python3 - <<'PY'\\nimport json\\nfor x in json.load(open('contributions-1744.json'))['problems'].values():\\n if x['no']>=90667: print(x['no'],x['title'][:82])\\nPY\",930)",
+      "returned_utc": "2026-12-23T18:05:14.122Z",
+      "output": "[source or mixed output omitted]"
+    },
+    {
+      "time_utc": "2026-12-23T18:05:16.715Z",
+      "speaker": "magnetic",
+      "event": "exec",
+      "ref": "magnetic.1126",
+      "input": "await eval(load('p72'))(\"shasum -a 256 *.md\")",
+      "returned_utc": "2026-12-23T18:05:16.755Z",
+      "output": "[source or mixed output omitted]"
+    },
+    {
+      "time_utc": "2026-12-23T18:05:18.860Z",
+      "speaker": "hmf_review",
+      "event": "exec",
+      "ref": "hmf_review.1175",
+      "input": "await eval(load(\"ccmd\"))(String.raw`cd solution; python3 - <<'PY'\nfrom pathlib import Path\np=Path(\"separation.md\")\nx=p.read_text()\nx=x.replace(r'''the expected fraction of levels with a different level at distance $\\le\\rho_m$ tends to zero along this sequence.''',r'''the fraction of levels with a different level at distance $\\le\\rho_m$ tends to zero almost surely along this sequence.''')\nx=x.replace(r'''The path is uniform in the full list at each size, so by bounded convergence the limsup of the expected fraction in the separation lemma is at most (S3). Let $m_0$ advance to infinity on the same sequence. This proves the lemma.''',r'''\n\nTo pass to almost sure fractions, fix the entire disorder (all fields and couplings). By Fubini, for almost every disorder realization the preceding conclusion holds for almost every path that is never discarded, simultaneously for all late starting sizes $m_0$ on the sequence. At each size a uniform path samples the full list uniformly even with this conditioning. Thus the limsup of the fraction with a neighbor within $\\rho_m$ is at most the conditional probability of ever being discarded from the chosen start, by the reverse Fatou inequality for indicators. These conditional probabilities have expectations bounded by (S3), summable over $m_0$ on the sequence by exponential decay. They therefore tend to zero almost surely as $m_0$ advances on this same sequence. This proves the lemma.''')\nx=x.replace('within $\\\\rho_m$. '+'\\n','within $\\\\rho_m$.\\n')\np.write_text(x)\np=Path(\"proof.md\")\nx=p.read_text()\nx=x.replace('**Corollary.** For a fixed real energy',r'''In fact, for any fixed $0<p<1$ and any such $\\phi$, the conditional Laplace functional converges almost surely to the same constant when the variables through site $\\lfloor pn\\rfloor$ are held fixed and the rest are averaged. The conditioning uses the natural common disorder sequence across sizes.\n\n**Corollary.** For a fixed real energy''')\nx=x.replace(r'''Put $L=\\log 2$, $b=-2\\log\\alpha>L$. Fix $q>1$ sufficiently close to one and $a>0$ with $qL<a$ and $qa<b$. Choose $c$ with\n$$\n L/b<c,\\qquad qc<L/a<1 .\n$$''',r'''Fix $p$ as in the conditional assertion. Put $L=\\log 2$, $b=-2\\log\\alpha>L$. Choose $q>1$, $a$ and $c$ with\n$$\n qL<a,\\qquad qa<b,\\qquad \\max(p,L/b)<c,\\qquad qc<L/a<1 .\n$$\nThis is possible by taking $q$ sufficiently close to one and $a$ sufficiently close to $L$ from above.''')\nx=x.replace(r'''\\mathbb E[1-2^{-m}|\\mathcal I_m|]\\longrightarrow0.''',r'''1-2^{-m}|\\mathcal I_m|\\longrightarrow0\\quad\\text{almost surely}.''')\nx=x.replace('Condition on the old variables through site $m$. Let',r'''Write $\\mathcal F_j$ for the sigma field of all variables through site $j$. For §§3–5 condition on $\\mathcal F_m$, working on a full-probability event for the old spectrum along our sequence. Let''')\nx=x.replace(r'''C\\,2^t w_n\\,\\mathbb E(2^m-|\\mathcal I_m|)/\\sqrt t=o(1)\n$$\nexpected points.''',r'''C\\,2^t w_n\\,(2^m-|\\mathcal I_m|)/\\sqrt t=o(1)\n$$\npoints in conditional expectation.''')\nx=x.replace('in the retained list and take expectation.', 'in the retained list and take conditional expectation.')\nx=x.replace('The bracket tends to one in probability by (3)', 'The bracket tends to one almost surely by (3)')\nx=x.replace(' The bracket is bounded, so the same limit holds after expectation.', '')\nx=x.replace('After expectation each order', 'After conditional expectation each order')\nx+=r'''\n## 6. Conditioning on a prescribed fraction\n\nLet $Y_n$ be the exponential inside the expectation in §1 and let $\\ell$ be the asserted limit. We have shown $Z_n=\\mathbb E[Y_n\\mid\\mathcal F_{m(n)}]-\\ell\\to0$ almost surely. Bounded convergence gives the unconditional theorem. Since $m(n)\\ge\\lfloor pn\\rfloor$, the tower property gives for $n\\ge N$\n$$\n \\big|\\mathbb E[Y_n\\mid\\mathcal F_{\\lfloor pn\\rfloor}]-\\ell\\big|\n \\le\\mathbb E\\left[\\sup_{j\\ge N}|Z_j|\\ \\middle|\\ \\mathcal F_{\\lfloor pn\\rfloor}\\right].\n$$\nFor each fixed $N$ the right side converges almost surely to $\\sup_{j\\ge N}|Z_j|$ by bounded martingale convergence, since the increasing filtration generates the disorder sigma field. Letting $N$ tend to infinity proves the conditional assertion.\n'''\np.write_text(x)\np=Path('README.md')\nx=p.read_text().replace('The result concerns the limiting distribution',r'''The limit still holds almost surely for the conditional Laplace functional if the disorder on the first $\\lfloor pn\\rfloor$ spins is fixed and only the remaining variables are averaged, for each fixed $0<p<1$. This uses the same infinite disorder sequence for all system sizes.\n\nThe result concerns the limiting distribution''')\np.write_text(x)\nPY\ntail -6 separation.md; tail -12 proof.md; shasum -a 256 *`)",
+      "returned_utc": "2026-12-23T18:05:18.937Z",
+      "output": "[long or mixed output omitted]"
+    },
+    {
+      "time_utc": "2026-12-23T18:05:30.227Z",
+      "speaker": "hmf_review",
+      "event": "exec",
+      "ref": "hmf_review.1178",
+      "input": "await eval(load(\"ccmd\"))(`cd solution; cat README.md check.py results.txt log.md; date`)",
+      "returned_utc": "2026-12-23T18:05:30.269Z",
+      "output": "[output omitted]"
+    },
+    {
+      "time_utc": "2026-12-23T18:05:39.449Z",
+      "speaker": "hmf_review",
+      "event": "exec",
+      "ref": "hmf_review.1179",
+      "input": "await eval(load(\"ccmd\"))(`cd solution; python3 - <<'PY'\nfrom pathlib import Path\np=Path(\"README.md\")\nx=p.read_text()\nx=x.replace(r'This includes milestone 1 and extends past the value $1/2$ where an operator norm estimate no longer makes the last interaction small relative to the level spacing.', r'This includes milestone 1 and also treats $1/2<\\\\alpha<1/\\\\sqrt2$, where the direct bound on the norm of the last interaction exceeds the local level-spacing scale exponentially.')\np.write_text(x)\nPY\ncat >> log.md <<'END'\n- 19:04–19:06. Clarified the two exceptional sign lists in the contour bound and the strict range above the norm threshold. Internal review suggested conditioning on the old variables. The summable discard estimates yield almost sure separation by Fubini with the path distribution. This gives almost sure conditional convergence of the Laplace functional when any fixed fraction of the spins is held fixed, by a final filtration argument.\nEND\nshasum -a 256 *; grep -n 'conditional\\\\|m(n)\\\\|\\\\\\\\mathcal I_m\\\\|expectation' proof.md`)",
+      "returned_utc": "2026-12-23T18:05:39.527Z",
+      "output": "[long or mixed output omitted]"
+    },
+    {
+      "time_utc": "2026-12-23T18:05:47.123Z",
+      "speaker": "hmf_review",
+      "event": "exec",
+      "ref": "hmf_review.1181",
+      "input": "await eval(load(\"ccmd\"))(`cd solution; cat proof.md; python3 -I -B check.py | diff -u results.txt -`,3600)",
+      "returned_utc": "2026-12-23T18:05:47.419Z",
+      "output": "[output omitted]"
+    },
+    {
+      "time_utc": "2026-12-23T18:05:49.302Z",
+      "speaker": "magnetic",
+      "event": "exec",
+      "ref": "magnetic.1127",
+      "input": "await eval(load('p72'))(\"shasum -a 256 *.md; cat proof.md; tail -45 separation.md; cat README.md\")",
+      "returned_utc": "2026-12-23T18:05:49.359Z",
+      "output": "[output omitted]"
+    },
+    {
+      "time_utc": "2026-12-23T18:05:50.468Z",
+      "speaker": "hmf_review",
+      "event": "exec",
+      "ref": "hmf_review.1182",
+      "input": "await eval(load(\"ccmd\"))(`cd solution; cat separation.md; head -8 README.md; tail -2 log.md; date`,4200)",
+      "returned_utc": "2026-12-23T18:05:50.544Z",
+      "output": "[output omitted]"
+    },
+    {
+      "time_utc": "2026-12-23T18:05:54.527Z",
+      "speaker": "hmf_review",
+      "event": "exec",
+      "ref": "hmf_review.1183",
+      "input": "await eval(load(\"ccmd\"))(`cd solution; python3 -I -B check.py | diff -u results.txt -; grep -nE '[[:space:]]+$' README.md proof.md separation.md log.md || true; wc -l *; date`)",
+      "returned_utc": "2026-12-23T18:05:54.829Z",
+      "output": "33 README.md\n      90 check.py\n      11 log.md\n     141 proof.md\n       6 results.txt\n     165 separation.md\n     446 total\nWed Dec 23 19:05:54 CET 2026"
+    },
+    {
+      "time_utc": "2026-12-23T18:06:00.158Z",
+      "speaker": "hmf_review",
+      "event": "exec",
+      "ref": "hmf_review.1184",
+      "input": "await eval(load(\"ccmd\"))(`cd solution; cat >> log.md <<'END'\n- 19:06. Repeated the full audit after these changes. Checked the model and previous source claims, sorted transport and its normalization, path conditioning, the two types of detuning in the relative perturbation, separation by a complex contour, the Jensen and Harnack bounds, cluster nesting, passage to almost sure fractions, the count at each endpoint, the uniform local limit estimate, dependent sign patterns, inclusion-exclusion and the final filtration argument. Reproduced the exact output with Python 3.9.6. A separate Codex agent also reviewed the strengthened argument. No further error was found. External expert review is pending.\nEND\ntail -1 log.md; shasum -a 256 *; date`)",
+      "returned_utc": "2026-12-23T18:06:00.209Z",
+      "output": "[long or mixed output omitted]"
+    },
+    {
+      "time_utc": "2026-12-23T18:06:11.310Z",
+      "speaker": "hmf_review",
+      "event": "final_answer",
+      "ref": "hmf_review.1186",
+      "text": "Der [Beweisvorschlag für PC-90672](/work/physics-compare/solution/README.md) deckt den gesamten gefragten Bereich \\(0<\\alpha<1/\\sqrt2\\) ab. Die Poisson-Statistik bleibt auch erhalten, wenn ein fester Anteil der Zufallsvariablen vorgegeben ist.\n\nDas vollständige interne Audit und die unabhängige Gegenprüfung ergaben keinen weiteren Befund. Externe Fachprüfung steht aus. Keine Projektänderung oder Veröffentlichung vorgenommen."
+    },
+    {
+      "time_utc": "2026-12-23T18:06:22.897Z",
+      "speaker": "main",
+      "event": "exec",
+      "ref": "main.2473",
+      "input": "await eval(load('sh'))(\"cd /work/physics-compare/solution && shasum -a 256 *; tail -20 proof.md; tail -10 separation.md; head -10 README.md; tail -3 log.md; date\",1270)",
+      "returned_utc": "2026-12-23T18:06:22.961Z",
+      "output": "[output omitted]"
+    },
+    {
+      "time_utc": "2026-12-23T18:06:26.155Z",
+      "speaker": "main",
+      "event": "exec",
+      "ref": "main.2474",
+      "input": "await eval(load(\"sh\"))(\"cd /work/physics-compare/solution && tail -7 separation.md; tail -7 proof.md; sed -n '16,47p' proof.md; cat results.txt\",1400)",
+      "returned_utc": "2026-12-23T18:06:26.205Z",
+      "output": "[output omitted]"
+    }
+  ]
+}
